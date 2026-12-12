@@ -11,6 +11,13 @@ npm run dev
 
 Open the URL Vite prints. Use `npm run build` to generate the static site in `dist/` and `npm run preview` to check that build locally.
 
+## Project structure
+
+- `src/App.jsx` assembles the page and passes portfolio data into its sections.
+- `src/components/sections/` contains the individual portfolio sections. Keep interactions and state with the section that owns them.
+- `src/components/orbit/` contains the hero animation, canvas renderer, and orbit effects.
+- `src/hooks/` contains page navigation behavior.
+
 ## Update the content
 
 Edit [src/data/portfolio.json](src/data/portfolio.json). The order of items in each array controls the order on the page. You can add as many roles, projects, skill groups, and education entries as you need.

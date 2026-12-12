@@ -1,4 +1,8 @@
-export function attachOrbit(orbit, illustration, updatePaused) {
+const orbitSpeed = 0.00023;
+const replayDuration = 2400;
+const replaySpeed = 4;
+
+export function attachOrbit(orbit, illustration, updatePaused, finishReplay) {
   const brush = orbit.getContext("2d");
   if (!brush) return null;
 
@@ -22,6 +26,7 @@ export function attachOrbit(orbit, illustration, updatePaused) {
   let width = 0;
   let height = 0;
   let phase = 0;
+  let replayTimeLeft = 0;
   let tiltX = 0;
   let tiltY = 0;
   let pointerX = 0;
@@ -104,7 +109,11 @@ export function attachOrbit(orbit, illustration, updatePaused) {
     if (!lastDraw || time - lastDraw >= 29) {
       const elapsed = lastDraw ? Math.min(time - lastDraw, 60) : 0;
       lastDraw = time;
-      phase += elapsed * 0.00023;
+      const timeInReplay = Math.min(replayTimeLeft, elapsed);
+      const forwardTime = elapsed - timeInReplay;
+      phase += (forwardTime - timeInReplay * replaySpeed) * orbitSpeed;
+      replayTimeLeft -= timeInReplay;
+      if (timeInReplay > 0 && replayTimeLeft === 0) finishReplay();
       tiltX += (pointerX - tiltX) * 0.12;
       tiltY += (pointerY - tiltY) * 0.12;
       drawOrbit();
@@ -171,6 +180,12 @@ export function attachOrbit(orbit, illustration, updatePaused) {
   return {
     toggle() {
       setPaused(!paused);
+    },
+    replay() {
+      replayTimeLeft = replayDuration;
+    },
+    cancelReplay() {
+      replayTimeLeft = 0;
     },
     disconnect() {
       reducedMotion.removeEventListener("change", onPreferenceChange);

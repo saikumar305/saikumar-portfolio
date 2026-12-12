@@ -1,0 +1,100 @@
+.orbit-control {
+  position: absolute;
+  z-index: 1;
+  inset: 16% 10%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+.orbit-control:focus-visible {
+  outline: 1px dashed var(--accent-ink);
+  outline-offset: -.25rem;
+}
+
+.signal .motion-button { z-index: 2; }
+.signal canvas { transition: opacity .35s ease; }
+.signal[data-orbit-effect="signature"] canvas { opacity: .14; }
+
+.orbit-echo {
+  position: absolute;
+  inset: 28% 13% 26%;
+  rotate: -30deg;
+  pointer-events: none;
+}
+
+.orbit-echo::before, .orbit-echo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--accent-ink);
+  border-radius: 50%;
+  opacity: .45;
+  animation: orbit-echo 850ms ease-out both;
+}
+
+.orbit-echo::after {
+  inset: 8%;
+  border-style: dashed;
+  animation-delay: 120ms;
+}
+
+@keyframes orbit-echo {
+  from { opacity: .85; scale: .35; }
+  to { opacity: 0; scale: 1.17; }
+}
+
+.orbit-signature {
+  position: absolute;
+  inset: 20% 9%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  color: transparent;
+  background-image: radial-gradient(circle, var(--accent-ink) 35%, transparent 53%);
+  background-size: .31rem .31rem;
+  background-clip: text;
+  font: 850 clamp(4.6rem, 10vw, 9.25rem)/1 var(--mono);
+  letter-spacing: -.11em;
+  animation: orbit-signature 420ms ease-out both;
+}
+
+@keyframes orbit-signature {
+  from { opacity: 0; scale: .93; }
+  to { opacity: 1; scale: 1; }
+}
+
+.orbit-note {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.4rem;
+  left: 1.45rem;
+  padding: .45rem .52rem;
+  border: 1px solid var(--accent-ink);
+  color: var(--accent-ink);
+  background: var(--accent);
+  font-size: .75rem;
+}
+
+.orbit-replay-button { cursor: pointer; }
+.orbit-replay-button:hover { color: var(--accent); background: var(--accent-ink); }
+.orbit-replay-button:focus-visible { outline-color: var(--accent-ink); }
+
+.signal[data-orbit-paused] canvas { transition: none; }
+.signal[data-orbit-paused] .orbit-echo::before,
+.signal[data-orbit-paused] .orbit-echo::after,
+.signal[data-orbit-paused] .orbit-signature { animation: none; }
+
+@media (max-width: 47rem) {
+  .orbit-note { bottom: 1.25rem; left: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-echo::before, .orbit-echo::after, .orbit-signature { animation: none; }
+}
+
+@media (forced-colors: active) {
+  .orbit-signature { color: CanvasText; background: none; }
+}
