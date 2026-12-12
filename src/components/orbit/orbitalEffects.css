@@ -66,11 +66,19 @@
   to { opacity: 1; scale: 1; }
 }
 
-.orbit-note {
+.orbit-actions {
   position: absolute;
   z-index: 2;
   bottom: 1.4rem;
   left: 1.45rem;
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+}
+
+.orbit-shape-picker { position: relative; }
+
+.orbit-shapes-trigger, .orbit-note {
   padding: .45rem .52rem;
   border: 1px solid var(--accent-ink);
   color: var(--accent-ink);
@@ -78,6 +86,65 @@
   font-size: .75rem;
 }
 
+.orbit-shapes-trigger {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  cursor: pointer;
+}
+
+.orbit-shapes-mark {
+  width: .58rem;
+  height: .58rem;
+  border: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+.orbit-shapes-trigger:hover, .orbit-shapes-trigger[aria-expanded="true"] {
+  color: var(--accent);
+  background: var(--accent-ink);
+}
+
+.orbit-shape-options {
+  position: absolute;
+  bottom: calc(100% + .38rem);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  min-width: 10rem;
+  padding: 1px;
+  border: 1px solid var(--accent-ink);
+  background: var(--accent-ink);
+  animation: orbit-options-in .16s ease-out both;
+}
+
+.orbit-shape-option {
+  min-height: 2.4rem;
+  padding: .36rem .55rem;
+  border: 0;
+  color: var(--accent-ink);
+  background: var(--accent);
+  text-align: start;
+  cursor: pointer;
+  font-size: .75rem;
+}
+
+.orbit-shape-option:hover { background: #f0ffa9; }
+.orbit-shape-option:first-child { grid-column: 1 / -1; }
+.orbit-shape-option[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-ink);
+}
+.orbit-shape-option:focus-visible { outline-offset: -.22rem; }
+.orbit-shapes-trigger:focus-visible { outline-color: var(--accent-ink); }
+
+@keyframes orbit-options-in {
+  from { opacity: 0; transform: translateY(.28rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.orbit-note { white-space: nowrap; }
 .orbit-replay-button { cursor: pointer; }
 .orbit-replay-button:hover { color: var(--accent); background: var(--accent-ink); }
 .orbit-replay-button:focus-visible { outline-color: var(--accent-ink); }
@@ -88,11 +155,11 @@
 .signal[data-orbit-paused] .orbit-signature { animation: none; }
 
 @media (max-width: 47rem) {
-  .orbit-note { bottom: 1.25rem; left: 1.25rem; }
+  .orbit-actions { bottom: 1.25rem; left: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-echo::before, .orbit-echo::after, .orbit-signature { animation: none; }
+  .orbit-echo::before, .orbit-echo::after, .orbit-signature, .orbit-shape-options { animation: none; }
 }
 
 @media (forced-colors: active) {

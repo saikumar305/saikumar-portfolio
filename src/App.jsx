@@ -8,7 +8,7 @@ import Projects from "./components/sections/Projects.jsx";
 import Skills from "./components/sections/Skills.jsx";
 import portfolio from "./data/portfolio.json";
 
-const { profile, sections, impact, experience, projects, skills, education } = portfolio;
+const { profile, orbit, sections, impact, experience, projects, skills, education } = portfolio;
 
 const sectionIds = {
   experience: "work",
@@ -28,7 +28,7 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <Header profile={profile} navigation={navigation} />
       <main id="main">
-        <Hero profile={profile} workId={sectionIds.experience} />
+        <Hero profile={profile} orbitSettings={orbit} workId={sectionIds.experience} />
         <Impact metrics={impact} />
         <Experience sectionId={sectionIds.experience} section={sections.experience} entries={experience} />
         <Projects sectionId={sectionIds.projects} section={sections.projects} entries={projects} />

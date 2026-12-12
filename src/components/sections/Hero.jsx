@@ -1,6 +1,6 @@
 import Orbit from "../orbit/Orbit.jsx";
 
-export default function Hero({ profile, workId }) {
+export default function Hero({ profile, orbitSettings, workId }) {
   const nameLines = profile.nameLines?.length ? profile.nameLines : [profile.name];
 
   return (
@@ -26,7 +26,7 @@ export default function Hero({ profile, workId }) {
           </span>
         </div>
       </div>
-      <Orbit labels={profile.illustrationLabels} initials={profile.initials} />
+      <Orbit labels={profile.illustrationLabels} initials={profile.initials} settings={orbitSettings} />
     </section>
   );
 }

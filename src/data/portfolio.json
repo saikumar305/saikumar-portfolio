@@ -23,6 +23,11 @@
       { "label": "LinkedIn", "url": "https://www.linkedin.com/in/saikumar305" }
     ]
   },
+  "orbit": {
+    "switchBy": "rotations",
+    "rotationsPerShape": 1,
+    "intervalSeconds": 4
+  },
   "sections": {
     "experience": {
       "heading": "Experience",
