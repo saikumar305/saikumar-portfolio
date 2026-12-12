@@ -1,0 +1,282 @@
+{
+  "profile": {
+    "name": "Rachakonda Sai Kumar",
+    "nameLines": ["Rachakonda", "Sai Kumar"],
+    "initials": "RSK",
+    "profession": "Software Engineer",
+    "currentRole": "Software Engineer II",
+    "currentCompany": "Storable India",
+    "location": "Hyderabad, India",
+    "summary": "I build distributed backend systems, full-stack applications, and generative AI tools for production.",
+    "metaDescription": "Rachakonda Sai Kumar, Software Engineer in Hyderabad. Distributed backend systems, full-stack engineering, and generative AI.",
+    "illustrationLabels": [
+      "FullStack Engineering",
+      "LLM & Agentic Engineering"
+    ],
+    "email": "saikumarrachakonda305@gmail.com",
+    "resume": {
+      "file": "resume.pdf",
+      "downloadName": "Rachakonda-Sai-Kumar-Resume.pdf"
+    },
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/saikumar305" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/saikumar305" }
+    ]
+  },
+  "sections": {
+    "experience": {
+      "heading": "Experience",
+      "intro": "Engineering across enterprise technology, healthcare, and insurance, from event-driven services to production LLM workflows."
+    },
+    "projects": { "heading": "Projects" },
+    "skills": {
+      "heading": "Technical stack",
+      "navLabel": "Stack",
+      "intro": "Languages, frameworks, and infrastructure I use to build and run software."
+    },
+    "education": { "heading": "Education" },
+    "contact": { "heading": "Get in touch", "navLabel": "Contact" }
+  },
+  "impact": [
+    {
+      "value": "5",
+      "suffix": "+",
+      "description": "Years in software engineering"
+    },
+    {
+      "value": "<4",
+      "suffix": " min",
+      "description": "Next.js build and deploy time, down from ~20\u00a0min"
+    },
+    {
+      "value": "~60",
+      "suffix": "%",
+      "description": "Less manual intervention in medical necessity assessments"
+    }
+  ],
+  "experience": [
+    {
+      "id": "agent-assist",
+      "company": "Storable India",
+      "period": "Jul 2025 – Present",
+      "title": "Agent Assist",
+      "subtitle": "AI-powered conversational platform",
+      "role": "Software Engineer II",
+      "location": "Hyderabad, India",
+      "summary": "I built event-driven services for a conversational AI platform, using Dapr Pub/Sub to let services publish and consume events independently.",
+      "highlights": [
+        {
+          "label": "API development",
+          "description": "Built agent configuration APIs and Command Center endpoints that report call volume, token usage, and jobs performed by facility."
+        },
+        {
+          "label": "LLM observability",
+          "description": "Integrated MLflow tracing for inputs, outputs, latency, and execution metadata. Centralized prompt versions and changelogs, shortening debugging and refinement cycles by about 40%."
+        },
+        {
+          "label": "Human handoff",
+          "description": "Implemented real-time escalation to human agents with Socket.IO."
+        },
+        {
+          "label": "Build and deploy",
+          "description": "Used Cloud Native Buildpacks in GitLab CI/CD to cut Next.js build and deployment time from about 20 minutes to under 4 minutes."
+        }
+      ],
+      "result": {
+        "value": "~40%",
+        "description": "shorter prompt debugging and refinement cycles"
+      }
+    },
+    {
+      "id": "enso",
+      "company": "Exponential AI",
+      "period": "Oct 2023 – Jul 2025",
+      "title": "ENSO",
+      "subtitle": "Enterprise decision intelligence platform",
+      "role": "Full Stack Engineer",
+      "location": "Hyderabad, India",
+      "summary": "I built a generative AI tool for medical necessity assessment in revenue cycle management. It reduced manual intervention by about 60% and improved assessment accuracy by 35%.",
+      "highlights": [
+        {
+          "label": "Data extraction",
+          "description": "Improved extraction accuracy from 82% to 89% by combining pretrained language models with NLP and regular expressions."
+        },
+        {
+          "label": "Clinical coding",
+          "description": "Extracted and interpreted CPT and diagnosis codes from complex medical documents."
+        },
+        {
+          "label": "Claims processing",
+          "description": "Designed a high-volume pipeline to process and reconcile EDI 835 and EDI 837 transactions."
+        }
+      ],
+      "result": {
+        "value": "+35%",
+        "description": "improvement in assessment accuracy"
+      }
+    },
+    {
+      "id": "email-intake",
+      "company": "Exponential AI",
+      "period": "Oct 2023 – Jul 2025",
+      "title": "Email Intake",
+      "subtitle": "Intelligent document processing for Cigna Group",
+      "role": "Full Stack Engineer",
+      "location": "Hyderabad, India",
+      "summary": "I built an intake workflow that pulls provider and practitioner information from emails and attachments and surfaces it for operational review.",
+      "highlights": [
+        {
+          "label": "Email classification",
+          "description": "Used NLP and language models to classify email intent, requested actions, and categories. The system reached 76% accuracy against an estimated 40% manual baseline."
+        },
+        {
+          "label": "Review automation",
+          "description": "Automated operational review steps, reducing manual effort by about 80%."
+        }
+      ],
+      "result": { "value": "~80%", "description": "less manual review effort" }
+    },
+    {
+      "id": "stepfunction",
+      "company": "Coditation Systems",
+      "period": "Jun 2021 – Oct 2023",
+      "title": "StepFunction.ai",
+      "subtitle": "Marketing strategy recommendation platform",
+      "role": "Software Development Engineer",
+      "location": "Pune, India",
+      "summary": "I built Python and SQL transformation services that increased pipeline throughput by 30%. I also integrated GPT-4 through LangChain so users could query customer behavior in plain language.",
+      "highlights": [
+        {
+          "label": "API performance",
+          "description": "Exposed data transformations through REST APIs and optimized the application and backend services, cutting average API response times by 20%."
+        },
+        {
+          "label": "Analytics dashboards",
+          "description": "Built interactive React visualizations and dashboard APIs for customer segmentation, behavioral analytics, and marketing recommendations."
+        },
+        {
+          "label": "Frontend and release",
+          "description": "Migrated Redux to Redux Toolkit, shrinking the codebase by 25%, and managed Docker and Git deployments across development, staging, and production."
+        }
+      ],
+      "result": { "value": "+30%", "description": "data pipeline throughput" }
+    }
+  ],
+  "projects": [
+    {
+      "id": "gosched",
+      "title": "gosched",
+      "technologies": ["Go"],
+      "status": "Work in progress",
+      "description": "A concurrency testing tool for Go. It runs instrumented tests against different goroutine schedules and reports the seed so a failing run can be replayed.",
+      "url": "https://github.com/saikumar305/gosched"
+    },
+    {
+      "id": "video-transcoder",
+      "title": "Video Transcoder API",
+      "technologies": ["Go", "Gin", "FFmpeg", "PostgreSQL", "Docker"],
+      "description": "A video upload API that queues FFmpeg jobs to generate 480p, 720p, and 1080p versions in the background. Clients can check progress and download each version.",
+      "url": "https://github.com/saikumar305/video_transcoder"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Software",
+      "label": "Programming",
+      "items": ["Python", "JavaScript", "TypeScript", "SQL", "Go"]
+    },
+    {
+      "category": "Software",
+      "label": "Backend",
+      "items": [
+        "FastAPI",
+        "Flask",
+        "Node.js",
+        "SQLAlchemy",
+        "REST APIs",
+        "Microservices",
+        "Socket.IO"
+      ]
+    },
+    {
+      "category": "Software",
+      "label": "Frontend",
+      "items": [
+        "React.js",
+        "Next.js",
+        "Redux Toolkit",
+        "Zustand",
+        "Tailwind CSS",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "category": "AI & ML",
+      "label": "AI & Machine Learning",
+      "items": [
+        "PyTorch",
+        "Scikit-Learn",
+        "Pandas",
+        "NumPy",
+        "RAG",
+        "Agentic AI",
+        "LangChain",
+        "LangGraph",
+        "PydanticAI",
+        "MLflow",
+        "ChromaDB",
+        "PGVector",
+        "Milvus"
+      ]
+    },
+    {
+      "category": "AI & ML",
+      "label": "AI-Assisted Engineering",
+      "items": [
+        "Claude Code",
+        "Model Context Protocol (MCP)",
+        "Prompt Engineering & Versioning"
+      ]
+    },
+    {
+      "category": "Infrastructure",
+      "label": "Distributed Systems",
+      "items": [
+        "Dapr Pub/Sub",
+        "RabbitMQ",
+        "Event-Driven Architecture",
+        "Asynchronous Processing"
+      ]
+    },
+    {
+      "category": "Infrastructure",
+      "label": "Databases",
+      "items": ["PostgreSQL", "MongoDB", "Redis"]
+    },
+    {
+      "category": "Infrastructure",
+      "label": "Cloud & DevOps",
+      "items": [
+        "AWS S3",
+        "AWS Bedrock",
+        "AgentCore",
+        "RDS",
+        "Docker",
+        "Git",
+        "GitLab CI/CD",
+        "Terraform",
+        "Cloud Native Buildpacks"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "vnit",
+      "institution": "Visvesvaraya National Institute of Technology",
+      "qualification": "Bachelor of Engineering in Electrical Engineering",
+      "location": "Nagpur, Maharashtra",
+      "period": "Jul 2016 – Jul 2020"
+    }
+  ]
+}
