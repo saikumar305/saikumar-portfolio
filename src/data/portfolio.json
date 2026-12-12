@@ -66,16 +66,16 @@
       "summary": "I built event-driven services for a conversational AI platform, using Dapr Pub/Sub to let services publish and consume events independently.",
       "highlights": [
         {
-          "label": "API development",
+          "label": "API Development",
           "description": "Built agent configuration APIs and Command Center endpoints that report call volume, token usage, and jobs performed by facility."
         },
         {
-          "label": "LLM observability",
+          "label": "LLM Observability",
           "description": "Integrated MLflow tracing for inputs, outputs, latency, and execution metadata. Centralized prompt versions and changelogs, shortening debugging and refinement cycles by about 40%."
         },
         {
-          "label": "Human handoff",
-          "description": "Implemented real-time escalation to human agents with Socket.IO."
+          "label": "Human-In-the-loop",
+          "description": "Implemented real-time escalation / approval requests to customer support staff with Socket.IO and WebSockets"
         },
         {
           "label": "Build and deploy",
@@ -98,15 +98,15 @@
       "summary": "I built a generative AI tool for medical necessity assessment in revenue cycle management. It reduced manual intervention by about 60% and improved assessment accuracy by 35%.",
       "highlights": [
         {
-          "label": "Data extraction",
+          "label": "Data Extraction",
           "description": "Improved extraction accuracy from 82% to 89% by combining pretrained language models with NLP and regular expressions."
         },
         {
-          "label": "Clinical coding",
-          "description": "Extracted and interpreted CPT and diagnosis codes from complex medical documents."
+          "label": "Medical Necessity Assessment",
+          "description": "Extracted and interpreted CPT and diagnosis codes from complex medical documents and Built RAG pipelines to validate and reconcile codes against payer rules and regulations."
         },
         {
-          "label": "Claims processing",
+          "label": "Claims Processing",
           "description": "Designed a high-volume pipeline to process and reconcile EDI 835 and EDI 837 transactions."
         }
       ],
